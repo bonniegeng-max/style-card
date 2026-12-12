@@ -49,7 +49,7 @@ Mitigation: Prefer a reviewed, pinned local Playwright installation and account 
 
 ## Skill Version(s):
 
-0.6.4 (source: frontmatter)
+1.4.0 (source: frontmatter)
 
 ## Ethical Considerations:
 
