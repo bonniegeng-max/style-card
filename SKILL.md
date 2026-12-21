@@ -1,6 +1,6 @@
 ---
 name: style-card
-version: 1.6.0
+version: 1.6.2
 description: 图生风格卡——从参考图反推结构化风格卡并入库，再用风格卡为任意文本生成同风格图片。触发场景：用户给一张图说"总结这个画风/反推prompt/做成风格卡"，或用户给文本要求"用我的风格库/风格卡出图"。Use when the user wants to reverse-engineer an image's visual style into a reusable, slot-based style card, or to generate images from text using the accumulated style card library.
 ---
 
@@ -19,6 +19,8 @@ style-card/
 │   └── cards/*.md                  # 风格卡正文（含完整生成prompt，用到哪张读哪张）
 ├── references/
 │   ├── reverse-meta-prompt.md      # 反推模板（仅 Phase A 反推时读）
+│   ├── 风格种子库-NijiV8实测.md    # 实测 sref/p 代码 + prompt 配方（选风格/找配方时读；配图后可升级成正式卡）
+│   ├── prompt实测配方库.md         # sref 机制速查 + 题材升维手法 + 风格分类关键词表（写 prompt/调参/选风格时读）
 │   ├── html-base.css               # HTML 引擎强制底座样式（仅 HTML 引擎时读）
 │   └── html-template.md            # HTML 引擎结构规范（仅 HTML 引擎时读）
 ├── scripts/
@@ -104,6 +106,7 @@ style-card/
 - 未验证的卡可以入库，但复用时要提示用户"这张还没跑过闭环"
 - gotchas 只收跨卡通用的坑；卡特有的进该卡的「禁止出现」段
 - SKILL.md 保持 < 300 行；细节全部下沉到 references/ 和卡内
+- **补卡自循环**：每周补一张不重复风格卡的完整闭环（选卡判据 / 验证 / 入库 / 打包上传归档 / 喂回下期）见 `loop.md`，触发只需说「按 loop 补一张卡」
 
 ## 发布
 
