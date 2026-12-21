@@ -26,9 +26,9 @@ Risk: Reference images or generation text may contain sensitive or private conte
 
 Mitigation: Use only material authorized for the chosen provider, redact sensitive content before image analysis, and manage retained originals appropriately.
 
-Risk: Optional HTML-to-PNG export uses an unpinned Playwright package and downloads Chromium on first use; generated HTML outputs also contact Google Fonts.
+Risk: Optional HTML-to-PNG export requires Playwright and Chromium; generated HTML may contact Google Fonts when remote fonts are used.
 
-Mitigation: Prefer a reviewed, pinned local Playwright installation and account for the external font request when exporting or sharing HTML.
+Mitigation: The export script requires the pinned Playwright 1.65.2 version and never installs packages or browsers automatically. Remote Google Fonts require explicit user approval and disclosure of the third-party request.
 
 ## Reference(s):
 
@@ -49,7 +49,7 @@ Mitigation: Prefer a reviewed, pinned local Playwright installation and account 
 
 ## Skill Version(s):
 
-1.4.0 (source: frontmatter)
+1.6.4 (source: frontmatter)
 
 ## Ethical Considerations:
 

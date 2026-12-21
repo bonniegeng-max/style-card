@@ -1,6 +1,6 @@
 ---
 name: style-card
-version: 1.6.3
+version: 1.6.4
 description: 图生风格卡——从参考图反推结构化风格卡并入库，再用风格卡为任意文本生成同风格图片。触发场景：用户给一张图说"总结这个画风/反推prompt/做成风格卡"，或用户给文本要求"用我的风格库/风格卡出图"。Use when the user wants to reverse-engineer an image's visual style into a reusable, slot-based style card, or to generate images from text using the accumulated style card library.
 ---
 
@@ -44,7 +44,7 @@ style-card/
 | 要动起来：原理动画、流程演示、GIF/视频素材 | **html-anim** | CSS 动画手写，节奏可控；ImageGen 只能出静帧 |
 | 卡上标了 `engine` 字段 | 按卡执行 | 卡是验证过的事实 |
 
-- HTML 引擎：单文件 HTML、内联 CSS/JS、必带 `html-base.css` 全文、只用 Google Fonts（中文用 Noto Sans SC / ZCOOL 系列）。产出后用 `scripts/export-png.sh` 截图出 PNG
+- HTML 引擎：单文件 HTML、内联 CSS/JS、必带 `html-base.css` 全文。字体优先自托管；确需 Google Fonts 时，先告知用户浏览器会向 Google 发起第三方请求并取得确认。产出后用 `scripts/export-png.sh` 截图出 PNG
 - **html-anim 引擎**：在 HTML 引擎基础上按卡的「动画语言」段写 `@keyframes`，
   统一时间轴保证元素同步；交付自循环 HTML，GIF 用录屏或逐帧截图合成
 - ImageGen 引擎：按卡的生成 Prompt 填槽投喂。**先告知用户约 5-10 积分/张**
@@ -106,11 +106,11 @@ style-card/
 - 未验证的卡可以入库，但复用时要提示用户"这张还没跑过闭环"
 - gotchas 只收跨卡通用的坑；卡特有的进该卡的「禁止出现」段
 - SKILL.md 保持 < 300 行；细节全部下沉到 references/ 和卡内
-- **补卡自循环**：每周补一张不重复风格卡的完整闭环（选卡判据 / 验证 / 入库 / 打包上传归档 / 喂回下期）见 `loop.md`，触发只需说「按 loop 补一张卡」
+- **补卡自循环**：每周补一张不重复风格卡的完整闭环（选卡判据 / 验证 / 入库 / 本地打包 / 确认后上传归档 / 喂回下期）见 `loop.md`，触发只需说「按 loop 补一张卡」
 
 ## 发布
 
-打包即 GitHub repo / ClawHub skill：目录自包含、零依赖（读图 + ImageGen + 文件系统，无需外部 API）。
+打包即 GitHub repo / ClawHub skill：目录自包含。读图、ImageGen 与文件系统无需外部 API；可选的 HTML 截图依赖固定版本 Playwright 1.65.2，缺少时脚本只报错，不自动安装。
 
 ## 相关 skill / Related skills
 

@@ -11,10 +11,10 @@
 ## 0. 铁律（每次运行前先读这段）
 
 - **新增卡必须在「线上资料库最新版本」基础上进行**，而非只基于本地 library/。先查线上「待发布」文件夹当前最新 zip，以它为基线。
-- **禁止只改本地、只打 zip 不上传**——那会造成本地与线上版本脱节（曾发生本地 20 张 vs 线上 14 张）。
+- **禁止未经确认上传或移动任何文件**。默认只在本地生成 zip；上传、归档、移动旧版本均为独立的外部操作，每次必须说明目标位置与文件清单并取得 Bonnie 明确确认。
 - **禁止调用 ImageGen、禁止消耗积分**。imagegen 引擎的卡只产草稿、标 `verified:false`，注明「待人工确认后出图验证」。
-- **发布纪律**：本机项目一律不直接 publish/push 到外部仓库（ClawHub/GitHub）；「发/推」必须等 Bonnie 明确说。默认动作 = 本地改动 → 打 zip → 上传资料库「待发布」。
-- 空间 spaceId = `S5R0VMD5yASvAwwocZuB3a`；「待发布」文件夹 parent_id = `NjornDjf3ElMRnlof3dCmG`；「旧版本归档/style-card」子文件夹 = `eZ0wbmrKl3TWHcB6cbOgyp`（其父「旧版本归档」= `YzQ7rmlVRKUbzpKIBjvxoS`，两处 ID 不要混淆）。
+- **发布纪律**：本机项目一律不直接 publish/push 到外部仓库（ClawHub/GitHub）；「发/推」必须等 Bonnie 明确说。默认动作 = 本地改动 → 本地打 zip → 展示产物路径并等待确认。
+- 不在公开 skill 中硬编码资料库空间或文件夹 ID；实际位置从用户当前配置读取。
 
 ## 1. 启动必读（顺序不可乱）
 
@@ -50,12 +50,12 @@
 
 `library/INDEX.json`：追加新卡条目（name / file / reference / vibe / ratio / use_cases / engine / verified / verified_with），`version` 末位 +0.1。
 
-## 5. 打包 + 上传 + 归档（铁律，不可跳）
+## 5. 本地打包 + 确认后上传/归档
 
-1. `python3` 用 `zipfile` 打包 `style-card/` 目录为 `style-card/{外层}/style-card-{version}.zip`（排除 `.DS_Store`、`.git`、`.workbuddy`；中文名 UTF-8；zip 放 skill 目录之外以免递归）
-2. 上传到「待发布」文件夹（`parent_id=NjornDjf3ElMRnlof3dCmG`）
-3. 旧版本 zip `move` 到「旧版本归档/style-card」子文件夹（`eZ0wbmrKl3TWHcB6cbOgyp`）
-4. 外层「待发布」只留最新一个 zip（move 用 library skill 的 `space_api.py space.workspace.move-node`）
+1. `python3` 用 `zipfile` 打包 `style-card/` 目录为 `style-card/{外层}/style-card-{version}.zip`（排除 `.DS_Store`、`.git`、`.workbuddy`、`node_modules/`；中文名 UTF-8；zip 放 skill 目录之外以免递归）
+2. 展示 zip 路径、版本和包含范围，**停止并等待确认**。未经确认不得上传整个项目、写入资料库或移动任何旧文件。
+3. 用户确认上传后，只上传本轮生成的 zip，并再次核对目标文件夹；不得顺手上传其他本地文件。
+4. 用户单独确认归档后，才把明确列出的旧版本 zip 移到「旧版本归档/style-card」；未确认时保留原位置。
 
 ## 6. 喂回下期（收尾必做，不可跳）
 
@@ -67,4 +67,4 @@
 
 ## 7. 汇报
 
-简报一句话说清：本期新增哪张卡（名称 / 引擎 / 一句话风格 / 是否已验证）+ 确认 zip 已上传待发布、旧版已归档。
+简报一句话说清：本期新增哪张卡（名称 / 引擎 / 一句话风格 / 是否已验证）+ 本地 zip 路径；如已获确认，再单独说明上传与归档结果。
