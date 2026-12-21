@@ -1,4 +1,9 @@
 # Changelog
+
+## 1.6.3 — 2026-12-21
+
+发布元数据修复：恢复 ClawHub 展示名 `风格卡 · Style Card`，风格库与功能无变更。
+
 ## 1.6.2 — 2026-12-15
 
 新增 `loop.md`、`references/prompt实测配方库.md`、`references/风格种子库-NijiV8实测.md`，补充先锋国潮、宋式美学、微图形技术信息风、档案纪实风、触感拟态等示例；修正 SKILL.md 版本字段与 INDEX.json 对齐（1.6.2），卡片数量维持 28 张。
