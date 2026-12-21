@@ -39,7 +39,8 @@
 
 1. 读 `references/reverse-meta-prompt.md`
 2. 产出 9 段：一句话描述 / 基础参数 / 配色(hex) / 构图线框(ASCII) / 字体 / 图形元素 / 内容槽位 / 生成prompt(或html生成方式) / 禁止出现
-3. 存为 `library/cards/风格卡_{风格名}.md`
+3. **追加第 10 段「✅ 复用自检清单」**：把「禁止出现」段每条禁令转成可勾选的检查点（模板见 `references/checklist-template.md`，勾选语义=打勾即确认未违反）
+4. 存为 `library/cards/风格卡_{风格名}.md`
 
 **引擎分叉：**
 
@@ -48,11 +49,13 @@
 
 ## 4. 更新索引
 
-`library/INDEX.json`：追加新卡条目（name / file / reference / vibe / ratio / use_cases / engine / verified / verified_with），`version` 末位 +0.1。
+`library/INDEX.json`：追加新卡条目（name / file / reference / vibe / ratio / use_cases / engine / verified / verified_with / **tags**），`version` 末位 +0.1。
+- **tags 必填**：风格词 / 场景 / 情绪 / 媒介四类扁平标签，供 `scripts/search-card.py` 检索用。
+- 新卡有 demo 图 → 顺手重跑 `python3 scripts/gen-wall.py` 刷新「风格总览墙」。
 
 ## 5. 本地打包 + 确认后上传/归档
 
-1. `python3` 用 `zipfile` 打包 `style-card/` 目录为 `style-card/{外层}/style-card-{version}.zip`（排除 `.DS_Store`、`.git`、`.workbuddy`、`node_modules/`；中文名 UTF-8；zip 放 skill 目录之外以免递归）
+1. `python3` 用 `zipfile` 打包 `style-card/` 目录为 `style-card/{外层}/style-card-{version}.zip`（排除 `.DS_Store`、`.git`、`.workbuddy`、`node_modules/`、`*.miora`；中文名 UTF-8；zip 放 skill 目录之外以免递归）
 2. 展示 zip 路径、版本和包含范围，**停止并等待确认**。未经确认不得上传整个项目、写入资料库或移动任何旧文件。
 3. 用户确认上传后，只上传本轮生成的 zip，并再次核对目标文件夹；不得顺手上传其他本地文件。
 4. 用户单独确认归档后，才把明确列出的旧版本 zip 移到「旧版本归档/style-card」；未确认时保留原位置。

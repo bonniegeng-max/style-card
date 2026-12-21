@@ -49,7 +49,7 @@ Mitigation: The export script requires the pinned Playwright 1.65.2 version and 
 
 ## Skill Version(s):
 
-1.6.4 (source: frontmatter)
+1.8.5 (source: frontmatter)
 
 ## Ethical Considerations:
 
